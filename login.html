@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — ShopCraft</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 44px 40px;
+      animation: fadeUp 0.5s ease;
+    }
+    .login-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
+    .login-logo span { color: var(--text); }
+    .login-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 36px; }
+    .login-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="login-logo">Shop<span>Craft</span></div>
+    <div class="login-sub">Admin Panel</div>
+    <h2 class="login-title">Sign In</h2>
+    <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:28px;">Enter your credentials to access the dashboard.</p>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input type="text" id="username" name="username" class="form-input" placeholder="admin" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" id="password" name="password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <div id="loginError" style="display:none;color:var(--danger);font-size:0.85rem;margin-bottom:16px;padding:12px;background:rgba(224,92,92,0.1);border-radius:var(--radius-sm);border:1px solid rgba(224,92,92,0.3);">
+        Invalid username or password.
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px;">
+        Sign In →
+      </button>
+    </form>
+    <p style="margin-top:20px;text-align:center;font-size:0.8rem;color:var(--text-muted);">
+      <a href="../index.html" style="color:var(--accent);">← Back to Store</a>
+    </p>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('username').value;
+      const pass = document.getElementById('password').value;
+      const errEl = document.getElementById('loginError');
+
+      // Demo credentials — in production this POSTs to login.php
+      if (user === 'admin' && pass === 'admin123') {
+        window.location.href = 'dashboard.html';
+      } else {
+        errEl.style.display = 'block';
+        setTimeout(() => errEl.style.display = 'none', 4000);
+      }
+    });
+  </script>
+</body>
+</html>

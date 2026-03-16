@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meeknesses shop — Premium Online Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍</text></svg>">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="index.php" class="logo">Meeknesses<span> shop</span></a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.php" class="active">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#features">Why Us</a></li>
+          <li><a href="cart.php">Cart</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="cart-btn" id="cartBtn">
+            🛒 Cart
+            <span class="cart-count" id="cartCountBadge">0</span>
+          </button>
+          <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-eyebrow">New Season Arrivals</p>
+        <h1 class="hero-title">
+          Discover Products<br>
+          <em>Worth Owning</em>
+        </h1>
+        <p class="hero-desc">
+          Curated goods with exceptional quality. Browse our handpicked collection
+          and enjoy a seamless shopping experience.
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">Shop Now →</a>
+          <a href="#features" class="btn btn-outline">Learn More</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">500+</div>
+            <div class="stat-label">Products</div>
+          </div>
+          <div>
+            <div class="stat-num">12k+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div>
+            <div class="stat-num">500</div>
+            <div class="stat-label">Avg. Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTS ===== -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Our Collection</div>
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-sub">Handpicked items across our most popular categories</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="electronics">Electronics</button>
+        <button class="filter-btn" data-filter="fashion">Fashion</button>
+        <button class="filter-btn" data-filter="home">Home</button>
+        <button class="filter-btn" data-filter="sports">Sports</button>
+        <input type="text" class="search-input" id="productSearch" placeholder="🔍  Search products…">
+      </div>
+
+      <!-- Product Grid (PHP will render these dynamically; static demo shown here) -->
+      <div class="products-grid" id="productsGrid">
+
+        <!-- Product Card 1 -->
+        <div class="product-card" data-category="electronics" data-name="wireless headphones">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop" alt="Wireless Headphones">
+            <span class="product-badge">New</span>
+            <button class="product-wishlist" title="Add to wishlist">♡</button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Electronics</div>
+            <div class="product-name">Premium Wireless Headphones</div>
+            <div class="product-footer">
+              <div class="product-price">54,000 CFA <span class="original">72,000 CFA</span></div>
+              <button class="add-to-cart" onclick="addToCart(1, 'Premium Wireless Headphones', 54000, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=100')">
+                + Add
+              </button>
+              <a href="https://wa.me/237676866995?text=I%20want%20to%20order%20Premium%20Wireless%20Headphones" class="whatsapp-btn" target="_blank">📱 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 2 -->
+        <div class="product-card" data-category="fashion" data-name="leather watch">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop" alt="Leather Watch">
+            <button class="product-wishlist" title="Add to wishlist">♡</button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Fashion</div>
+            <div class="product-name">Classic Leather Watch</div>
+            <div class="product-footer">
+              <div class="product-price">89,000 CFA</div>
+              <button class="add-to-cart" onclick="addToCart(2, 'Classic Leather Watch', 89000, 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100')">
+                + Add
+              </button>
+              <a href="https://wa.me/237676866995?text=I%20want%20to%20order%20Classic%20Leather%20Watch" class="whatsapp-btn" target="_blank">📱 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div class="product-card" data-category="home" data-name="ceramic mug set">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=400&h=400&fit=crop" alt="Ceramic Mug Set">
+            <span class="product-badge">Sale</span>
+            <button class="product-wishlist" title="Add to wishlist">♡</button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Home</div>
+            <div class="product-name">Artisan Ceramic Mug Set</div>
+            <div class="product-footer">
+              <div class="product-price">21,000 CFA <span class="original">30,000 CFA</span></div>
+              <button class="add-to-cart" onclick="addToCart(3, 'Artisan Ceramic Mug Set', 21000, 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=100')">
+                + Add
+              </button>
+              <a href="https://wa.me/237676866995?text=I%20want%20to%20order%20Artisan%20Ceramic%20Mug%20Set" class="whatsapp-btn" target="_blank">📱 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 4 -->
+        <div class="product-card" data-category="sports" data-name="yoga mat">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=400&h=400&fit=crop" alt="Yoga Mat">
+            <button class="product-wishlist" title="Add to wishlist">♡</button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Sports</div>
+            <div class="product-name">Premium Yoga Mat</div>
+            <div class="product-footer">
+              <div class="product-price">36,000 CFA</div>
+              <button class="add-to-cart" onclick="addToCart(4, 'Premium Yoga Mat', 36000, 'https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?w=100')">
+                + Add
+              </button>
+              <a href="https://wa.me/237676866995?text=I%20want%20to%20order%20Premium%20Yoga%20Mat" class="whatsapp-btn" target="_blank">📱 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 5 -->
+        <div class="product-card" data-category="electronics" data-name="portable speaker">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop" alt="Portable Speaker">
+            <span class="product-badge">Hot</span>
+            <button class="product-wishlist" title="Add to wishlist">♡</button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Electronics</div>
+            <div class="product-name">Portable Bluetooth Speaker</div>
+            <div class="product-footer">
+              <div class="product-price">43,000 CFA</div>
+              <button class="add-to-cart" onclick="addToCart(5, 'Portable Bluetooth Speaker', 43000, 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=100')">
+                + Add
+              </button>
+              <a href="https://wa.me/237676866995?text=I%20want%20to%20order%20Portable%20Bluetooth%20Speaker" class="whatsapp-btn" target="_blank">📱 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 6 -->
+        <div class="product-card" data-category="home" data-name="desk lamp">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=400&fit=crop" alt="Desk Lamp">
+            <button class="product-wishlist" title="Add to wishlist">♡</button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Home</div>
+            <div class="product-name">Minimalist Desk Lamp</div>
+            <div class="product-footer">
+              <div class="product-price">27,000 CFA</div>
+              <button class="add-to-cart" onclick="addToCart(6, 'Minimalist Desk Lamp', 27000, 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=100')">
+                + Add
+              </button>
+              <a href="https://wa.me/237676866995?text=I%20want%20to%20order%20Minimalist%20Desk%20Lamp" class="whatsapp-btn" target="_blank">📱 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 7 -->
+        <div class="product-card" data-category="electronics" data-name="smartphone">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop" alt="Smartphone">
+            <button class="product-wishlist" title="Add to wishlist">♡</button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Electronics</div>
+            <div class="product-name">Latest Smartphone</div>
+            <div class="product-footer">
+              <div class="product-price">419,000 CFA</div>
+              <button class="add-to-cart" onclick="addToCart(7, 'Latest Smartphone', 419000, 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=100')">
+                + Add
+              </button>
+              <a href="https://wa.me/237676866995?text=I%20want%20to%20order%20Latest%20Smartphone" class="whatsapp-btn" target="_blank">📱 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Card 8 -->
+        <div class="product-card" data-category="fashion" data-name="sneakers">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&h=400&fit=crop" alt="Sneakers">
+            <span class="product-badge">New</span>
+            <button class="product-wishlist" title="Add to wishlist">♡</button>
+          </div>
+          <div class="product-body">
+            <div class="product-category">Fashion</div>
+            <div class="product-name">Comfort Sneakers</div>
+            <div class="product-footer">
+              <div class="product-price">54,000 CFA <span class="original">66,000 CFA</span></div>
+              <button class="add-to-cart" onclick="addToCart(8, 'Comfort Sneakers', 54000, 'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=100')">
+                + Add
+              </button>
+              <a href="https://wa.me/237676866995?text=I%20want%20to%20order%20Comfort%20Sneakers" class="whatsapp-btn" target="_blank">📱 WhatsApp</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /products-grid -->
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="section" id="features" style="background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Why ShopCraft</div>
+        <h2 class="section-title">Shopping, Simplified</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <div class="feature-title">Free Shipping</div>
+          <div class="feature-desc">On all orders over $50. Express delivery available at checkout.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">↩️</div>
+          <div class="feature-title">Easy Returns</div>
+          <div class="feature-desc">30-day hassle-free return policy. No questions asked.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <div class="feature-title">Secure Payments</div>
+          <div class="feature-desc">Multiple payment options with bank-grade security.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <div class="feature-title">24/7 Support</div>
+          <div class="feature-desc">Instant AI chatbot + live human support whenever you need it.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.php" class="logo">Meeknesses<span> shop</span></a>
+          <p class="footer-desc">Your destination for premium products at fair prices. Curated with care, delivered with love.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Shop</div>
+          <ul class="footer-links">
+            <li><a href="#products">All Products</a></li>
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Sale</a></li>
+            <li><a href="#">Best Sellers</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Help</div>
+          <ul class="footer-links">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Track Order</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Company</div>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Meeknesses shop. All rights reserved.</span>
+        <span>Made with ♥ for great shopping experiences</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Cart</h2>
+      <button class="cart-close" id="cartClose">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">0 CFA</strong>
+      </div>
+      <a href="checkout.php" class="btn btn-primary" style="width:100%;justify-content:center;">
+        Proceed to Checkout →
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===== CHAT FAB ===== -->
+  <div class="chat-fab" id="chatFab">
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-win-header">
+        <div class="chat-avatar">🤖</div>
+        <div class="chat-win-info">
+          <div class="chat-win-name">ShopCraft Support</div>
+          <div class="chat-win-status">Online</div>
+        </div>
+      </div>
+      <div class="chat-tabs">
+        <button class="chat-tab active" data-tab="botTab">🤖 Bot FAQ</button>
+        <button class="chat-tab" data-tab="liveTab">👤 Live Chat</button>
+      </div>
+      <div class="chat-tab-content active" id="botTab">
+        <div class="chat-messages" id="botMessages">
+          <div class="msg msg-bot">
+            Hi! I'm ShopBot 👋 Ask me anything about shipping, returns, payments, or orders!
+            <div class="msg-time">Now</div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <textarea class="chat-input" id="botInput" placeholder="Ask about shipping, returns…" rows="1"></textarea>
+          <button class="chat-send" id="botSend">➤</button>
+        </div>
+      </div>
+      <div class="chat-tab-content" id="liveTab">
+        <div class="chat-messages" id="liveMessages">
+          <div class="msg msg-bot">
+            Welcome to live support! Leave a message and our team will reply shortly.
+            <div class="msg-time">Now</div>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <textarea class="chat-input" id="liveInput" placeholder="Type your message…" rows="1"></textarea>
+          <button class="chat-send" id="liveSend">➤</button>
+        </div>
+      </div>
+    </div>
+    <button class="chat-fab-btn" id="chatFabBtn" aria-label="Open Chat">💬</button>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
